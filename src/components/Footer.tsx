@@ -9,13 +9,19 @@ const Footer: React.FC = () => {
         </a>
 
         <div className="flex items-center gap-6">
-          {['GitHub', 'LinkedIn', 'Twitter', 'Dribbble'].map((link) => (
+          {[
+            ['GitHub', 'https://github.com/lehoangminhtai'],
+            ['LinkedIn', 'https://www.linkedin.com/in/lehoangminhtai/'],
+            ['Email', 'mailto:21102003tai@gmail.com'],
+          ].map(([label, href]) => (
             <a
-              key={link}
-              href="#"
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
               className="text-sm font-body text-hero-black transition-colors hover:text-hero-black"
             >
-              {link}
+              {label}
             </a>
           ))}
         </div>

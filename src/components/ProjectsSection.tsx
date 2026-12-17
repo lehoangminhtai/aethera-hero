@@ -2,34 +2,40 @@ import React from 'react';
 
 const projects = [
   {
-    title: 'aethera-hero',
-    description: 'Personal portfolio built with React, TypeScript, Tailwind, and Vite. This live site highlights UX, motion, and responsive design.',
-    tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+    title: 'Dev Life',
+    description: 'Career simulation game: start as a junior developer on day one at a Saigon outsourcing company and grow into a full-stack engineer through coworkers, clients, and real bugs.',
+    tags: ['Browser Game', 'Gamification', 'Save System'],
     year: '2026',
-    url: 'https://github.com/lehoangminhtai/aethera-hero',
-  },
-   {
-    title: 'Microservices Fintech Platform',
-    description: 'Full-stack fintech system with Kafka event streaming, JWT authentication, Saga pattern transactions, and real-time Socket.IO updates.',
-    tags: ['Node.js', 'Kafka', 'PostgreSQL', 'Docker', 'Microservices'],
-    year: '2026',
-    url: '/project',
+    url: 'https://devlife-three.vercel.app/',
   },
   {
-    title: 'BookShop',
-    description: 'Full-stack bookstore platform with frontend and backend services, Docker deployment, and recommendation features.',
-    tags: ['JavaScript', 'Docker', 'Node.js', 'React'],
-    year: '2025',
-    url: 'https://github.com/lehoangminhtai/BookShop',
+    title: 'FDE 3D Roadmap',
+    description: 'Interactive 3D board-game roadmap for Forward Deployed Engineer skills: 17 modules across stages, progress tracking, next-step suggestions, and quick Q&A.',
+    tags: ['3D Web', 'Learning Path', 'Progress Tracking'],
+    year: '2026',
+    url: 'https://forward-deployed-engineer-peach.vercel.app/',
   },
   {
-    title: 'toeicpracticeapp',
-    description: 'Android TOEIC practice app using Java, Firebase, and SQLite. Includes user login, listening practice, vocabulary drills, and admin CRUD.',
-    tags: ['Java', 'Firebase', 'Android', 'SQLite'],
-    year: '2024',
-    url: 'https://github.com/lehoangminhtai/toeicpracticeapp',
+    title: 'Engineering Mastery',
+    description: 'Interview prep for software engineers: spaced-repetition flashcards, follow-up question chains, production scenarios, system design, and a mock interviewer.',
+    tags: ['Next.js', 'Spaced Repetition', 'System Design'],
+    year: '2026',
+    url: 'https://engineer-mastery.vercel.app/',
   },
- 
+  {
+    title: 'Lên Production',
+    description: 'Chat-style comic where mentor Khoa teaches shipping software to production from zero, with XP, auto-play, and notes saved in the browser.',
+    tags: ['Interactive Story', 'Gamification', 'LocalStorage'],
+    year: '2026',
+    url: 'https://production-comic.vercel.app/',
+  },
+  {
+    title: 'Backend Engineering World',
+    description: 'Backend knowledge map with a zoomable knowledge graph, prerequisite-based learning paths, missions, XP, and a progress dashboard.',
+    tags: ['Knowledge Graph', 'Backend', 'Learning Path'],
+    year: '2026',
+    url: 'https://engineer-word.vercel.app/',
+  },
 ];
 
 const ProjectsSection: React.FC = () => {

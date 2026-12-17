@@ -45,7 +45,7 @@ const HeroSection: React.FC = () => {
         </a>
 
         <a
-          href="mailto:hello@example.com"
+          href="mailto:21102003tai@gmail.com"
           className="button-smooth inline-flex rounded-full px-14 py-5 text-base border border-hero-black text-hero-black bg-white/90"
         >
           Contact Now

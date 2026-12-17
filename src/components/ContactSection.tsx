@@ -1,5 +1,24 @@
 import React from 'react';
 
+const CONTACT_EMAIL = '21102003tai@gmail.com';
+
+const links = [
+  { label: 'Email', href: `mailto:${CONTACT_EMAIL}` },
+  { label: 'GitHub', href: 'https://github.com/lehoangminhtai' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/lehoangminhtai/' },
+];
+
+const inputClass =
+  'w-full px-5 py-4 rounded-xl border border-border bg-background font-body text-sm text-hero-black placeholder:text-hero-black/50 focus:outline-none focus:border-hero-black/30 transition-colors';
+
+// ponytail: mailto opens the visitor's mail app; swap for Formspree/Resend if you want in-page sending
+const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  const f = new FormData(e.currentTarget);
+  const body = `${f.get('message')}\n\n— ${f.get('name')} (${f.get('email')})`;
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(String(f.get('subject')))}&body=${encodeURIComponent(body)}`;
+};
+
 const ContactSection: React.FC = () => {
   return (
     <section id="contact" className="relative z-10 px-8 py-32 max-w-7xl mx-auto">
@@ -12,29 +31,27 @@ const ContactSection: React.FC = () => {
       </div>
 
       <div className="max-w-xl mx-auto">
-        <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+        <div className="flex flex-wrap justify-center gap-3 mb-10">
+          {links.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              target={l.href.startsWith('http') ? '_blank' : undefined}
+              rel="noreferrer"
+              className="text-sm font-body px-5 py-2 rounded-full border border-border text-hero-black transition-colors hover:border-hero-black/30"
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
+
+        <form className="space-y-6" onSubmit={handleSubmit}>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <input
-              type="text"
-              placeholder="Name"
-              className="w-full px-5 py-4 rounded-xl border border-border bg-background font-body text-sm text-hero-black placeholder:text-hero-black/50 focus:outline-none focus:border-hero-black/30 transition-colors"
-            />
-            <input
-              type="email"
-              placeholder="Email"
-              className="w-full px-5 py-4 rounded-xl border border-border bg-background font-body text-sm text-hero-black placeholder:text-hero-black/50 focus:outline-none focus:border-hero-black/30 transition-colors"
-            />
+            <input name="name" type="text" placeholder="Name" required className={inputClass} />
+            <input name="email" type="email" placeholder="Email" required className={inputClass} />
           </div>
-          <input
-            type="text"
-            placeholder="Subject"
-            className="w-full px-5 py-4 rounded-xl border border-border bg-background font-body text-sm text-hero-black placeholder:text-hero-black/50 focus:outline-none focus:border-hero-black/30 transition-colors"
-          />
-          <textarea
-            rows={5}
-            placeholder="Your message..."
-            className="w-full px-5 py-4 rounded-xl border border-border bg-background font-body text-sm text-hero-black placeholder:text-hero-black/50 focus:outline-none focus:border-hero-black/30 transition-colors resize-none"
-          />
+          <input name="subject" type="text" placeholder="Subject" required className={inputClass} />
+          <textarea name="message" rows={5} placeholder="Your message..." required className={`${inputClass} resize-none`} />
           <button
             type="submit"
             className="w-full rounded-full px-14 py-5 text-base bg-hero-black text-hero-white font-body transition-transform hover:scale-[1.02]"
