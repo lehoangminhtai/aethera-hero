@@ -36,7 +36,10 @@ const HeroSection: React.FC = () => {
       </p>
 
 
-      <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <div
+        className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 animate-stagger-item"
+        style={{ '--delay': '0.45s' } as React.CSSProperties}
+      >
         <a
           href="#projects"
           className="button-smooth inline-flex rounded-full px-14 py-5 text-base bg-hero-black text-hero-white font-body"
@@ -51,6 +54,21 @@ const HeroSection: React.FC = () => {
           Contact Now
         </a>
       </div>
+
+      <p
+        className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-body text-hero-black/80 animate-stagger-item"
+        style={{ '--delay': '0.55s' } as React.CSSProperties}
+      >
+        <span>5 live projects</span>
+        <span aria-hidden>·</span>
+        <a href="https://github.com/lehoangminhtai" target="_blank" rel="noreferrer" className="underline decoration-black/30 underline-offset-4 hover:decoration-black">
+          GitHub<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        <span aria-hidden>·</span>
+        <a href="https://www.linkedin.com/in/lehoangminhtai/" target="_blank" rel="noreferrer" className="underline decoration-black/30 underline-offset-4 hover:decoration-black">
+          LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </p>
     </section>
   );
 };

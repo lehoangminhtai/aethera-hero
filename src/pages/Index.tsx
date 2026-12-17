@@ -6,10 +6,12 @@ import SkillsSection from '@/components/SkillsSection';
 import AboutSection from '@/components/AboutSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
+import { useReveal } from '@/hooks/use-reveal';
 
 const Index = () => {
+  useReveal();
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-background font-body">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-background font-body">
       <VideoBackground />
       <Navbar />
       <HeroSection />

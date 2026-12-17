@@ -2,10 +2,10 @@ import React from 'react';
 
 const Footer: React.FC = () => {
   return (
-    <footer className="relative z-10 px-8 py-12 max-w-7xl mx-auto border-t border-border">
+    <footer className="relative z-10 px-5 sm:px-8 py-12 max-w-7xl mx-auto border-t border-black/10">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
         <a href="/" className="font-display text-2xl tracking-tight text-hero-black">
-          Aethera<sup className="text-xs align-super">®</sup>
+          LHMT<sup className="text-xs align-super">®</sup>
         </a>
 
         <div className="flex items-center gap-6">
@@ -17,11 +17,12 @@ const Footer: React.FC = () => {
             <a
               key={label}
               href={href}
-              target="_blank"
+              target={href.startsWith('http') ? '_blank' : undefined}
               rel="noreferrer"
-              className="text-sm font-body text-hero-black transition-colors hover:text-hero-black"
+              className="text-sm font-body text-hero-black/80 transition-colors hover:text-hero-black"
             >
               {label}
+              {href.startsWith('http') && <span className="sr-only"> (opens in a new tab)</span>}
             </a>
           ))}
         </div>

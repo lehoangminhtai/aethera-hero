@@ -40,6 +40,13 @@ const VideoBackground: React.FC = () => {
       }, 100);
     };
 
+    // Reduced motion: show a still frame of the landscape instead of the looping video
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.currentTime = 1;
+      setOpacity(1);
+      return;
+    }
+
     video.addEventListener('ended', handleEnded);
     video.play().catch(() => {});
     rafId = requestAnimationFrame(monitor);
@@ -60,10 +67,14 @@ const VideoBackground: React.FC = () => {
         src={VIDEO_URL}
         muted
         playsInline
+        preload="auto"
+        aria-hidden
         className="w-full h-full object-cover"
         style={{ opacity, transition: 'opacity 0.1s linear' }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
+      {/* Soft atmospheric veil: keeps the landscape visible but calmer behind text */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08),rgba(255,255,255,0.35))]" />
     </div>
   );
 };
